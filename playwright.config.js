@@ -45,7 +45,7 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: './testState/test-state.json'
+        storageState: '/testState/test-state.json'
       },
       dependencies: ['setup'],
     },
