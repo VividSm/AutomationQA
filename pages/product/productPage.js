@@ -4,7 +4,10 @@ export class ProductPage extends BasePage {
     constructor(page) {
         super(page);
         this.sizeOptionAlertText = "옵션을 선택해 주세요.";
+        this.topOptionAlertText = "상위 옵션을 선택해주세요.";
         this.addCartButtonLocator = this.page.getByRole('button', { name: '장바구니' });
+    
+        this.optionDropdownLocator = this.page.locator('.static-dropdown-menu').last();
     }
 
     //상품 페이지로 이동
@@ -22,6 +25,18 @@ export class ProductPage extends BasePage {
             await this.page.getByRole('textbox', { name: '컬러' }).click();
         }
     }
+
+    //상위 옵션 선택 안내 모달창 확인
+    async TopOptionEventListener(data)
+    {
+        if(data.hasSizeOption && data.hasColorOption)
+        {
+            await this.acceptBrowserAlert(this.topOptionAlertText);
+            const lastOption = await this.optionDropdownLocator;
+            await lastOption.click();
+        }
+    }
+
 
     //장바구니 버튼 클릭
     async clickAddCartButton() {
