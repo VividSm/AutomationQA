@@ -1,0 +1,20 @@
+[
+    {
+        "caseID": "사이즈만 존재하는 상품",
+        "productID": "5042976",
+        "hasSizeOption": true,
+        "hasColorOption": false
+    },
+    {
+        "caseID": "단일 사이즈만 존재하는 상품",
+        "productID": "5793300",
+        "hasSizeOption": false,
+        "hasColorOption": false
+    },
+    {
+        "tcCase": "사이즈, 색상 선택 상품",
+        "productID": "4862206",
+        "hasSizeOption": true,
+        "hasColorOption": true 
+    }
+]

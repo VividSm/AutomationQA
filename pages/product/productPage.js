@@ -1,0 +1,38 @@
+import { BasePage } from "../basePage";
+
+export class ProductPage extends BasePage {
+    constructor(page) {
+        super(page);
+        this.sizeOptionAlertText = "옵션을 선택해 주세요.";
+        this.addCartButtonLocator = this.page.getByRole('button', { name: '장바구니' });
+    }
+
+    //상품 페이지로 이동
+    async moveProductPage(productID) {
+        await this.movePage(`products/${productID}`);
+    }
+
+    //옵션 드롭다운 메뉴 활성화
+    async activeDropdownMenu(data) {
+        if (data.hasSizeOption) {
+            await this.page.getByRole('textbox', { name: '사이즈' }).click();
+        }
+
+        if (data.hasColorOption) {
+            await this.page.getByRole('textbox', { name: '컬러' }).click();
+        }
+    }
+
+    //장바구니 버튼 클릭
+    async clickAddCartButton() {
+        await this.addCartButtonLocator.click();
+    }
+
+    //옵션 선택 모달 이벤트 등록
+    async addOptionEventListener()
+    {
+        await this.acceptBrowserAlert(this.sizeOptionAlertText);
+    }
+
+}
+
