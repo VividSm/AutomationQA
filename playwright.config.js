@@ -41,13 +41,30 @@ export default defineConfig({
       name: 'setup',
       testMatch: /.*\.setup\.js/,
     },
+    // {
+    //   name: 'chromium',
+    //   use: {
+    //     ...devices['Desktop Chrome'],
+    //     storageState: './testState/test-state.json'
+    //   },
+    //   dependencies: ['setup'],
+    // },
     {
-      name: 'chromium',
+      name: 'chromium-login',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: '/testState/test-state.json'
+        storageState: './testState/test-state.json'
       },
       dependencies: ['setup'],
+      testMatch:/.*auth\.spec\.js/,
+    },
+    {
+      name: 'chromium-non-login',
+      use:
+      {
+        ...devices['Desktop Chrome'],
+      },
+      testMatch:/.*public\.spec\.js/,
     },
 
     // {
