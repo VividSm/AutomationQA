@@ -45,10 +45,24 @@ import productData from './Data/productTestData.json';
 test.describe('TC-4', () => {
     //상품 옵션 선택 케이스 검증
 
-    test('선택한 옵션 상품 추가', async({ProductPage}) =>
+    let data = productData[0];
+
+    test.beforeEach(async({productPage}) =>
     {
+        await productPage.moveProductPage(data.productID);
+    });
 
+    test('선택한 옵션 상품 추가 확인', async({productPage}) =>
+    {
+        await test.step('옵션 드롭다운 활성화', async() =>
+        {
+            await productPage.activeDropdownMenu(data);
+        });
 
+        await test.step('품절이 아닌 옵션 선택', async() =>
+        {
+            await productPage.selectSizeOption();
+        });
     });
 
     // Given : 재고가 남아 있는 상태
