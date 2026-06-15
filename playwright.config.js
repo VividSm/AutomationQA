@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
+import { on } from 'node:cluster';
 
 /**
  * Read environment variables from file.
@@ -33,6 +34,7 @@ export default defineConfig({
     baseURL: 'https://www.musinsa.com/',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    video: 'on',
   },
 
   /* Configure projects for major browsers */

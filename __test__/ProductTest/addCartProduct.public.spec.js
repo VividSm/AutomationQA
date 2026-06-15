@@ -1,0 +1,26 @@
+import { test, expect } from '../../Fixture/fixture';
+import { ProductPage } from '../../pages/product/productPage';
+import { ALERT_MESSAGE } from './Data/message.js';
+import productData from './Data/productTestData.json';
+
+
+test.describe('TC-1', () => {
+    let data = productData[0];
+
+    test.beforeEach(async ({ productPage }) => {
+        await productPage.gotoProductPage(data.productID);
+    });
+
+    test('상품 장바구니 추가 확인', async ({ productPage, page }) => {
+
+        await test.step('옵션 선택', async () => {
+            await productPage.activateOptionMenu('사이즈');
+            await productPage.selectAvailableOption();
+        });
+
+        await test.step('장바구니 추가 완료 팝업', async () => {
+            await productPage.clickAddCartButton();
+            await expect(productPage.addCartPopupLocator).toBeVisible();
+        });
+    });
+});
