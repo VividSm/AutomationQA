@@ -31,13 +31,25 @@ export class BasePage {
         {
             const message = dialog.message();
             await dialog.accept();
-            return message;
+            return message; 
         });
 
         await action();
 
         const msg = await dialogPromise; 
         return msg;
+    }
+
+    //간헐적으로 노출되는 이벤트 모달 핸들러
+    async broswerEventModal()
+    {
+        const modalLocator = this.page.locator('[class*="modal"]');
+        await this.page.addLocatorHandler(modalLocator, async() =>
+        {
+            console.log('event modal active!');
+            const modalCancleButton = modalLocator.getByRole('button', {name:'닫기'});
+            await modalCancleButton.click();
+        });
     }
 
 }

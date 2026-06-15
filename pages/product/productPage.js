@@ -92,6 +92,14 @@ export class ProductPage extends BasePage {
         return itemTitle;
     }
 
+    async checkCartPageSelectorList()
+    {
+        const product = this.page.locator('[data-item-list-id="cart_list"]')
+                        .filter({has: this.page.locator('')});
+        
+
+    }
+
     //스낵바 문구 확인
     async addCartSnackBarText() {
         const typographyLocator = await this.addCartSnackBarLocator

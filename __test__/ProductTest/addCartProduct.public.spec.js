@@ -3,13 +3,15 @@ import { ProductPage } from '../../pages/product/productPage';
 import { ALERT_MESSAGE } from './Data/message.js';
 import productData from './Data/productTestData.json';
 
+test.use({storageState: {}})
 
 test.describe('TC-1', () => {
     let data = productData[0];
     let selectItemName;
     let selectItemOption;
 
-    test.beforeEach(async ({ productPage }) => {
+    test.beforeEach(async ({ productPage, browser}) => {
+        await productPage.broswerEventModal();
         await productPage.gotoProductPage(data.productID);
     });
 
@@ -19,7 +21,7 @@ test.describe('TC-1', () => {
             await productPage.selectAvailableOption();
         });
 
-        await test.step('선택한 상품 정보 확인', async () => {
+        await test.step('선택한 상품 정보 캐싱', async () => {
             selectItemName = await productPage.getProductName();
             selectItemOption = await productPage.getSelectItemInfo();
         });
@@ -29,7 +31,8 @@ test.describe('TC-1', () => {
             await expect(productPage.addCartPopupLocator).toBeVisible();
         });
 
-        await test.step('장바구니 페이지 이동', async () => {
+        await test.step('장바구니 페이지 이동', async() =>
+        {
             await productPage.clickAddCartPopupCartButton();
         });
     });
