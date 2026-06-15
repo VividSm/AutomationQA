@@ -16,7 +16,7 @@ export class LoginSetupPage extends BasePage {
 
         //로그인 정보 캐싱 처리
         if (await loginBtn.isVisible({ timeout: 3000 })) {
-            loginBtn.click();
+            await loginBtn.click();
 
             const idTextBox = await this.page.getByRole('textbox', { name: '통합계정 또는 이메일' });
 
