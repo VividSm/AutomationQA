@@ -34,6 +34,10 @@ test.describe('TC-1', () => {
         await test.step('장바구니 페이지 이동', async() =>
         {
             await productPage.clickAddCartPopupCartButton();
+            const item = await productPage.searchTargetItem(selectItemName);
+
+            await expect(item["Name"]).toContainText(selectItemName);
+            await expect(item["Option"]).toContainText(selectItemOption); 
         });
     });
 });

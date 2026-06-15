@@ -10,7 +10,6 @@ export class ProductPage extends BasePage {
 
         this.addCartPopupLocator = this.page.getByText('장바구니에 상품을 담았습니다');
 
-
         this.allOptionLocator = this.page.locator('[data-mds="StaticDropdownMenuItem"]');
         this.optionDropdownLocator = this.page.locator('.static-dropdown-menu').last();
         this.selectedOptionLocator = this.page.locator('[class*="SelectedOption__Item"]');
@@ -49,7 +48,7 @@ export class ProductPage extends BasePage {
 
     //장바구니 추가 완료 파업 내 장바구니 보기 버튼
     async clickAddCartPopupCartButton() {
-        await this.page.getByRole('link', {name: '장바구니 보기'}).first().click();
+        await this.page.getByRole('link', { name: '장바구니 보기' }).first().click();
     }
 
     //품절이 아닌 옵션 선택
@@ -92,12 +91,19 @@ export class ProductPage extends BasePage {
         return itemTitle;
     }
 
-    async checkCartPageSelectorList()
-    {
-        const product = this.page.locator('[data-item-list-id="cart_list"]')
-                        .filter({has: this.page.locator('')});
-        
+    //장바구니 페이지에서 추가한 상품 검색
+    async searchTargetItem(selectItemName) {
+        const allItemList = this.page.locator('[class*="GoodsItem__GoodsInfo"]');
 
+        //내가 추가한 상품 아이디를 기준으로 장바구니 페이지에서 리스트를 뽑음
+        const targetItem = allItemList.filter({ has: this.page.locator('[class*="GoodsItem__GoodsName"]', { hasText: selectItemName }) });
+        const itemName = targetItem.locator('[class*="GoodsItem__GoodsName"]');
+        const itemOption = targetItem.locator('[class*="GoodsItem__GoodsOption"]');
+
+        return {
+            "Name": itemName,
+            "Option": itemOption
+        };
     }
 
     //스낵바 문구 확인
