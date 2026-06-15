@@ -6,7 +6,6 @@ import {ALERT_MESSAGE} from './Data/message.js';
 
 // test.describe('TC-1', () => {
 //     test('옵션 선택 모달 확인', async ({ productPage }) => {
-//         //await productPage.addOptionEventListener();
 
 //         await test.step('상품 페이지 진입', async () => {
 //             await productPage.gotoProductPage(productData[0].productID);

@@ -10,11 +10,11 @@ export class ProductPage extends BasePage {
 
         this.addCartPopupLocator = this.page.getByText('장바구니에 상품을 담았습니다');
 
-        
+
         this.allOptionLocator = this.page.locator('[data-mds="StaticDropdownMenuItem"]');
         this.optionDropdownLocator = this.page.locator('.static-dropdown-menu').last();
         this.selectedOptionLocator = this.page.locator('[class*="SelectedOption__Item"]');
-        this.addCartSnackBarLocator = this.page.locator('[class^="Snackbar__Wrap"]');
+        this.addCartSnackBarLocator = this.page.locator('[class*="Snackbar__Wrap"]');
     }
 
     //상품 페이지로 이동
@@ -22,11 +22,9 @@ export class ProductPage extends BasePage {
         await this.movePage(`products/${productID}`);
     }
 
-
     //옵션 드롭다운 메뉴 활성화
     //드롭다운 메뉴 활성화 상태 반환
     async activateOptionMenu(option) {
-
         let selectLocator;
         switch (option) {
             case '사이즈':
@@ -36,7 +34,6 @@ export class ProductPage extends BasePage {
                 selectLocator = this.colorOptionLocator;
                 break;
         }
-
 
         const openState = this.page.locator('[data-mds="DropdownTriggerBox"]')
             .filter({ has: selectLocator });
@@ -48,6 +45,11 @@ export class ProductPage extends BasePage {
     //장바구니 버튼 클릭
     async clickAddCartButton() {
         await this.addCartButtonLocator.click();
+    }
+
+    //장바구니 추가 완료 파업 내 장바구니 보기 버튼
+    async clickAddCartPopupCartButton() {
+        await this.page.getByRole('link', {name: '장바구니 보기'}).first().click();
     }
 
     //품절이 아닌 옵션 선택
@@ -69,10 +71,35 @@ export class ProductPage extends BasePage {
         return this.selectedOptionLocator;
     }
 
-    async addCartSnackBarText()
-    {
-        const text = await this.addCartSnackBarLocator.innerText();
-        console.log('text:' + text);
+    //현재 진입한 상품 페이지의 상품 이름
+    async getProductName() {
+        const item = this.page.locator('[class*="GoodsName__Wrap"]')
+            .locator('[data-mds="Typography"]');
+
+        const text = await item.innerText();
+
+        return text;
+    }
+
+    //선택한 상품 옵션 정보
+    async getSelectItemInfo() {
+        const item = this.selectedOptionLocator
+            .locator('[class*="SelectedOption__Title"]')
+            .locator('[data-mds="Typography"]');
+
+        const itemTitle = await item.innerText();
+
+        return itemTitle;
+    }
+
+    //스낵바 문구 확인
+    async addCartSnackBarText() {
+        const typographyLocator = await this.addCartSnackBarLocator
+            .locator('[data-mds="Typography"]');
+
+        //스낵바 중 첫 번째 텍스트 가져옴
+        const text = await typographyLocator.nth(0).innerText();
+        return text;
     }
 
     //옵션 선택 필요 다이어로그 확인
