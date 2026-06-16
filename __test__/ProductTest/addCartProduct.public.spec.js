@@ -11,7 +11,7 @@ test.describe('TC-1', () => {
     let selectItemOption;
 
     test.beforeEach(async ({ productPage, browser}) => {
-        await productPage.broswerEventModal();
+        await productPage.browserEventModal();
         await productPage.gotoProductPage(data.productID);
     });
 

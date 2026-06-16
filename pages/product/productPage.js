@@ -14,6 +14,8 @@ export class ProductPage extends BasePage {
         this.optionDropdownLocator = this.page.locator('.static-dropdown-menu').last();
         this.selectedOptionLocator = this.page.locator('[class*="SelectedOption__Item"]');
         this.addCartSnackBarLocator = this.page.locator('[class*="Snackbar__Wrap"]');
+        this.dialogLocator = this.page.getByRole('dialog');
+        this.dialogTextLocator = this.dialogLocator.locator('[data-mds="Typography"]');
     }
 
     //상품 페이지로 이동
@@ -49,6 +51,15 @@ export class ProductPage extends BasePage {
     //장바구니 추가 완료 파업 내 장바구니 보기 버튼
     async clickAddCartPopupCartButton() {
         await this.page.getByRole('link', { name: '장바구니 보기' }).first().click();
+    }   
+
+    //구매하기 버튼 클릭
+    async clickBuyButton() {
+        const locator = await this.page.getByRole('button', { name: '회원 전용' })
+            .or(this.page.getByRole('button', { name: '구매하기' }))
+            .or(this.page.getByRole('button', {name :'재입고 알림 신청'}));
+
+        await locator.click();
     }
 
     //품절이 아닌 옵션 선택
@@ -91,6 +102,13 @@ export class ProductPage extends BasePage {
         return itemTitle;
     }
 
+    //회원 전용 상품 다이어로그 종료
+    async closeUserOnlyDialog()
+    {
+        const dialogCloseButton = this.dialogLocator.getByRole('button', {name:'확인'});
+        await dialogCloseButton.click();
+    }
+
     //장바구니 페이지에서 추가한 상품 검색
     async searchTargetItem(selectItemName) {
         const allItemList = this.page.locator('[class*="GoodsItem__GoodsInfo"]');
@@ -116,12 +134,19 @@ export class ProductPage extends BasePage {
         return text;
     }
 
-    //옵션 선택 필요 다이어로그 확인
+    //장바구니 담기 - 옵션 선택 필요 다이어로그 확인
     async checkSelectOptionModal() {
         return await this.browserDialog(async () => {
             //장바구니 버튼 클릭 함수를 전달
             await this.clickAddCartButton();
         });
+    }
+
+    //구매하기 - 옵션 선택 필요 다이어로그 확인
+    async checkBuyOptionModal() {
+        return await this.browserDialog(async () => {
+            await this.clickBuyButton();
+        })
     }
 
     //상위 옵션 선택 안내 다이어로그 확인

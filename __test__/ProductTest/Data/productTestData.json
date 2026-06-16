@@ -1,20 +1,34 @@
 [
     {
-        "caseID": "사이즈만 존재하는 상품",
-        "productID": "5042976",
+        "caseID": "사이즈만 존재하는 회원 전용 상품",
+        "productID": "4375143",
         "hasSizeOption": true,
-        "hasColorOption": false
+        "hasColorOption": false,
+        "userOnlyProduct": true,
+        "isSoldOut": false
+    },
+    {
+        "caseID": "사이즈만 존재하는 일반 상품",
+        "productID": "6471163",
+        "hasSizeOption": true,
+        "hasColorOption": false,
+        "userOnlyProduct": false,
+        "isSoldOut": false
     },
     {
         "caseID": "단일 사이즈만 존재하는 상품",
         "productID": "5793300",
         "hasSizeOption": false,
-        "hasColorOption": false
+        "hasColorOption": false,
+        "userOnlyProduct": true,
+        "isSoldOut": true
     },
     {
         "tcCase": "사이즈, 색상 선택 상품",
         "productID": "4862206",
         "hasSizeOption": true,
-        "hasColorOption": true 
+        "hasColorOption": true,
+        "userOnlyProduct": true,
+        "isSoldOut": true
     }
 ]
