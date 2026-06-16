@@ -4,6 +4,9 @@ import { expect } from "@playwright/test";
 export class BasePage {
     constructor(page) {
         this.page = page;
+        this.loginPageUrl = new RegExp(/^https:\/\/member\.one\.musinsa\.com/);
+        this.orderPageUrl = 'order/order-form';
+        this.shopPageUrl = 'order/cart';
     }
 
     //페이지 이동

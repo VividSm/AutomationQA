@@ -62,6 +62,12 @@ export class ProductPage extends BasePage {
         await locator.click();
     }
 
+    //상단 네비게이션 장바구니 버튼 클릭
+    async clickGnbShopButton()
+    {
+        await this.page.getByRole('link', {name:'장바구니 페이지로 이동'}).click();
+    }
+
     //품절이 아닌 옵션 선택
     async selectAvailableOption() {
         const allOptions = this.allOptionLocator;

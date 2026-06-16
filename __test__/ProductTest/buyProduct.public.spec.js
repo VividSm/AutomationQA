@@ -3,8 +3,6 @@ import { ProductPage } from '../../pages/product/productPage';
 import { ALERT_MESSAGE } from './Data/message.js';
 import productData from './Data/productTestData.json';
 
-
-
 test.describe('TC-1', () => {
     let data = productData[1];
 
@@ -33,7 +31,7 @@ test.describe('TC-1', () => {
         await test.step('구매 하기 버튼 클릭', async () =>
         {
             await productPage.clickBuyButton(); 
-            await expect(page).toHaveURL(/^https:\/\/member\.one\.musinsa\.com/);
+            await expect(page).toHaveURL(productPage.loginPageUrl);
         }); 
     });
 });
@@ -55,7 +53,7 @@ test.describe('TC-2', () => {
 
         await test.step('회원 전용 다이어로그 닫기', async () => {
             await productPage.closeUserOnlyDialog();
-            await expect(page).toHaveURL(/^https:\/\/member\.one\.musinsa\.com/);
+            await expect(page).toHaveURL(productPage.loginPageUrl);
         });
     });
 });
