@@ -10,3 +10,6 @@ node_modules/
 
 .env
 /testState/test-state.json
+
+/allure-report
+/allure-results
