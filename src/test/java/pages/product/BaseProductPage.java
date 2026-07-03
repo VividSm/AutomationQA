@@ -1,20 +1,9 @@
 package pages.product;
 
-import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.pagefactory.AndroidFindBy;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.PointerInput;
-import org.openqa.selenium.interactions.Sequence;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import pages.BasePage;
-import org.openqa.selenium.WebElement;
-
-import java.time.Duration;
-import java.util.Collections;
-import java.util.List;
 
 public class BaseProductPage extends BasePage {
 
@@ -39,11 +28,16 @@ public class BaseProductPage extends BasePage {
     protected WebElement buyButtonLocator;
 
     /// 사이즈 드롭다운 메뉴
-    @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.view.View\").instance(42)")
+    @AndroidFindBy(className = "android.widget.EditText")
     protected WebElement sizeDropdownLocator;
 
+    /// 드롭다운 옵션 컨테이너
     @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.view.View\").instance(43)")
     protected WebElement sizeContainerLocator;
+
+    @AndroidFindBy(id = "android:id/parentPanel")
+    protected WebElement loginPanelLocator;
+
 
     public BaseProductPage(AppiumDriver driver) {
         super(driver);
@@ -67,14 +61,12 @@ public class BaseProductPage extends BasePage {
         Click(sizeDropdownLocator);
     }
 
-    /// 전체 사이즈 옵션 확인
-    public void FindSizeOption() {
-        WebElement find = scrollUtility.FindElement(sizeContainerLocator, "300");
+    /// 재입고 알림 버튼 검색
+    public boolean FindRestockNoticeButton() {
+        WebElement target = scrollUtility.FindElement(sizeContainerLocator, "재입고 알림");
 
-        System.out.println("찾았음 : " + find.getText());
+        Click(target);
 
+        return loginPanelLocator.isEnabled();
     }
-
-
-
 }

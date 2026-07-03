@@ -1,10 +1,11 @@
 package tests.product;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pages.product.SoldOutProductPage;
 import tests.BaseTest;
-
+import static org.assertj.core.api.Assertions.assertThat;
 public class SoldOutProductTest extends BaseTest {
 
     private SoldOutProductPage soldOutProduct;
@@ -23,7 +24,10 @@ public class SoldOutProductTest extends BaseTest {
     {
         soldOutProduct.OpenOptionSheet();
         soldOutProduct.OpenSizeOption();
-        soldOutProduct.FindSizeOption();
+        boolean isEnabled = soldOutProduct.FindRestockNoticeButton();
+
+        assertThat(isEnabled)
+                .isTrue();
     }
 
 }
