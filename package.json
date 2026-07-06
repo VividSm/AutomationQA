@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "test": "cypress open"
+  },
+  
+  "devDependencies": {
+    "cypress": "^15.18.0",
+    "eslint": "^10.6.0",
+    "eslint-plugin-cypress": "^6.4.2"
+  }
+}
